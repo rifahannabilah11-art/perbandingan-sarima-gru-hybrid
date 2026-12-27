@@ -1,0 +1,52 @@
+{
+  "sarima": {
+    "order": [
+      2,
+      0,
+      1
+    ],
+    "seasonal_order": [
+      1,
+      1,
+      1,
+      7
+    ],
+    "K_fourier": 20,
+    "penanda": "hari libur England dan Wales, 24 Des - 1 Jan",
+    "transformasi": "log",
+    "balik": "exp(mu + sigma_h^2/2), koreksi bias log-normal"
+  },
+  "gru": {
+    "cfg": {
+      "L": 28,
+      "unit": 16,
+      "lapis": 1,
+      "dropout": 0.0,
+      "lr": 0.001,
+      "batch": 64
+    },
+    "n_epoch": 180,
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "n_fitur": 1,
+    "susunan_masukan": "Residual saja",
+    "fitur_kalender": []
+  },
+  "scaler_residual_train": {
+    "log": false,
+    "mu": -41.82035108590433,
+    "sd": 1084.3821121744202
+  },
+  "train_akhir": "2025-03-13",
+  "scaler_residual_full": {
+    "log": false,
+    "mu": -47.92163330651906,
+    "sd": 1097.24900975403
+  },
+  "catatan": "model/gru_residual_train_seed*.pt = evaluasi test; model/gru_residual_full_seed*.pt = forecast Okt 2026 (data s.d. 2026-09-30)"
+}

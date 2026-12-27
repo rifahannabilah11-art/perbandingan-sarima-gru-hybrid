@@ -1,0 +1,6 @@
+# data mentah NESO (unduh dari portal NESO)
+demanddata_*.csv
+# berkas sementara
+__pycache__/
+.ipynb_checkpoints/
+.DS_Store

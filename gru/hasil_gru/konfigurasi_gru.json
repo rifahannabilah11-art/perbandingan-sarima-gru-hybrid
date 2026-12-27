@@ -1,0 +1,44 @@
+{
+  "cfg": {
+    "L": 28,
+    "unit": 64,
+    "lapis": 2,
+    "dropout": 0.0,
+    "lr": 0.0005,
+    "batch": 32
+  },
+  "n_epoch": 44,
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "n_fitur": 15,
+  "K_minggu": 3,
+  "K_tahun": 3,
+  "fitur_kalender": [
+    "sin_w1",
+    "cos_w1",
+    "sin_w2",
+    "cos_w2",
+    "sin_w3",
+    "cos_w3",
+    "sin_y1",
+    "cos_y1",
+    "sin_y2",
+    "cos_y2",
+    "sin_y3",
+    "cos_y3",
+    "libur",
+    "natal"
+  ],
+  "scaler_train": {
+    "log": true,
+    "mu": 10.207312081422895,
+    "sd": 0.15886922933679595
+  },
+  "train_akhir": "2025-03-13",
+  "catatan": "bobot = model/gru_train_seed*.pt"
+}

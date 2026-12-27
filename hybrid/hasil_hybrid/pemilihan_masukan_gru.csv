@@ -1,0 +1,4 @@
+susunan,jumlah masukan,L,unit,lapis,dropout,lr,batch,rmse_val_z,rmse_val_z_sd,best_epoch
+Residual saja,1.0,28.0,16.0,1.0,0.0,0.001,64.0,1.0354610954363417,0.011662233036101645,180.0
+Residual + Fourier,13.0,28.0,64.0,2.0,0.0,0.001,32.0,1.039742936006633,0.0023601584802521746,12.0
+Residual + Fourier + libur,15.0,7.0,16.0,1.0,0.0,0.0005,64.0,1.0441914940575714,0.006103431640792862,59.0
