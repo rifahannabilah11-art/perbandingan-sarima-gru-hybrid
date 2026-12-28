@@ -40,6 +40,7 @@ model sama persis, sehingga hasilnya dapat dibandingkan secara adil.
 | `gru/` | GRU tunggal dengan input ND 28 hari sebelumnya, suku Fourier pekanan dan tahunan, serta penanda hari libur dan periode Natal |
 | `hybrid/` | Hybrid SARIMA-GRU: SARIMA di atas ditambah GRU pada residualnya. Memuat juga analisis risiko model hybrid (hasilnya di `hasil_risiko/`) |
 | `perbandingan/` | Perbandingan akurasi ketiga model, uji Diebold-Mariano, serta risiko ketiga model (`risiko_tiga_model.csv` dan `backtest_var_tiga_model.csv`) |
+| `tambahan/` | Percobaan pendukung pada pembahasan naskah: ketiga model tanpa informasi kalender (baris *Tanpa* pada Tabel 23) |
 
 Setiap folder model berisi satu notebook dan satu folder `hasil_*` untuk tabel serta grafik. Folder
 `cache/` dan `model/` menyimpan model yang sudah dilatih. Dengan begitu, notebook GRU dan hybrid dapat
@@ -61,7 +62,8 @@ penelitian, sehingga keduanya tidak dibuat oleh kode.
 ## Cara menjalankan
 
 Jalankan notebook dengan urutan ini: `sarima`, `gru`, `hybrid`, lalu `perbandingan`. Notebook
-`perbandingan` membaca hasil dari ketiga notebook sebelumnya, jadi harus dijalankan paling akhir.
+`perbandingan` membaca hasil dari ketiga notebook sebelumnya, jadi harus dijalankan sesudahnya. Notebook
+`tambahan` memakai fungsi dan hasil keempat notebook itu, jadi dijalankan terakhir.
 
 **Google Colab (tanpa Google Drive).** Klik tautan di bawah ini. Sel pertama setiap notebook mengunduh
 repositori publik ini ke `/content` di Colab, sehingga data, cache model, dan hasil notebook lain langsung
@@ -73,6 +75,7 @@ tersedia. Tidak perlu mengunggah file atau menghubungkan Google Drive.
 | GRU tunggal | [GRU_NESO.ipynb](https://colab.research.google.com/github/rifahannabilah11-art/perbandingan-sarima-gru-hybrid/blob/main/gru/GRU_NESO.ipynb) |
 | Hybrid SARIMA-GRU dan analisis risiko | [Hybrid_SARIMA_GRU_NESO.ipynb](https://colab.research.google.com/github/rifahannabilah11-art/perbandingan-sarima-gru-hybrid/blob/main/hybrid/Hybrid_SARIMA_GRU_NESO.ipynb) |
 | Perbandingan dan uji Diebold-Mariano | [Perbandingan_Model_NESO.ipynb](https://colab.research.google.com/github/rifahannabilah11-art/perbandingan-sarima-gru-hybrid/blob/main/perbandingan/Perbandingan_Model_NESO.ipynb) |
+| Percobaan tambahan | [Percobaan_Tambahan_NESO.ipynb](https://colab.research.google.com/github/rifahannabilah11-art/perbandingan-sarima-gru-hybrid/blob/main/tambahan/Percobaan_Tambahan_NESO.ipynb) |
 
 Setelah notebook terbuka, pilih *Runtime > Run all*. Sel kedua memasang versi pustaka yang dipakai dalam
 penelitian (sama dengan `requirements.txt`) melalui `%pip install`. Jika ada paket yang terpasang ulang, pilih
