@@ -36,11 +36,11 @@ model sama persis, sehingga hasilnya dapat dibandingkan secara adil.
 |---|---|
 | `data/` | Data harian yang sudah bersih |
 | `pembersihan/` | Cara data mentah per setengah jam dari NESO dibersihkan dan dirata-ratakan menjadi data harian |
-| `sarima/` | SARIMA(2,0,1)(1,1,1)<sub>7</sub> + Fourier tahunan K = 20 + penanda hari libur dan periode Natal pada log ND. Orde dipilih lewat *grid search* 36 kombinasi (`grid_search_orde.csv`), dan K dipilih lewat `pencarian_K.csv`, keduanya dengan AICc terkecil |
+| `sarima/` | SARIMA(2,0,2)(1,1,1)<sub>7</sub> + Fourier tahunan K = 19 + penanda hari libur dan periode Natal pada log ND. Orde dipilih lewat *grid search* 36 kombinasi dan K lewat pencarian K = 1 sampai 25, bergantian sampai keduanya tidak berubah, dengan AICc terkecil (`grid_search_orde.csv`, `pencarian_K.csv`, `grid_search_orde_K19.csv`, `pencarian_K_orde_2211.csv`) |
 | `gru/` | GRU tunggal dengan input ND 28 hari sebelumnya, suku Fourier pekanan dan tahunan, serta penanda hari libur dan periode Natal |
 | `hybrid/` | Hybrid SARIMA-GRU: SARIMA di atas ditambah GRU pada residualnya. Memuat juga analisis risiko model hybrid (hasilnya di `hasil_risiko/`) |
 | `perbandingan/` | Perbandingan akurasi ketiga model, uji Diebold-Mariano, serta risiko ketiga model (`risiko_tiga_model.csv` dan `backtest_var_tiga_model.csv`) |
-| `tambahan/` | Percobaan pendukung pada pembahasan naskah: ketiga model tanpa informasi kalender (baris *Tanpa* pada Tabel 23) |
+| `tambahan/` | Percobaan pendukung pada pembahasan naskah: ketiga model tanpa informasi kalender (baris *Tanpa* pada Tabel 20) |
 
 Setiap folder model berisi satu notebook dan satu folder `hasil_*` untuk tabel serta grafik. Folder
 `cache/` dan `model/` menyimpan model yang sudah dilatih. Dengan begitu, notebook GRU dan hybrid dapat
@@ -99,9 +99,9 @@ notebook pembersihan tidak perlu dijalankan ulang.
 
 | Model | Train | Test (1 langkah) | Oktober 2026 (31 hari) |
 |---|---|---|---|
-| SARIMA | 3,13 | 3,65 | 4,83 |
+| SARIMA | 3,13 | 3,66 | 4,81 |
 | GRU | 2,95 | 3,56 | 5,75 |
-| Hybrid SARIMA-GRU | 2,95 | 3,67 | 4,90 |
+| Hybrid SARIMA-GRU | 2,98 | 3,64 | 4,92 |
 
 *Test (1 langkah)* berarti setiap hari diramal memakai data aktual sampai hari sebelumnya.
 *Oktober 2026* berarti ramalan 31 hari sekaligus, dibuat dari data sampai 30 September 2026.
@@ -111,8 +111,8 @@ varians Newey-West lag 7, taraf 5%). Penggabungan SARIMA dan GRU dengan demikian
 akurat daripada model tunggalnya.
 
 Sebagai evaluasi tambahan (tidak dipakai di naskah), ramalan 31 hari juga diuji secara bergulir di
-seluruh data test: setiap awal bulan model meramal sampai akhir bulan itu. MAPE-nya SARIMA 4,74%,
-GRU 4,59%, dan hybrid 4,75%, dan selisihnya juga tidak signifikan. Rinciannya ada di bagian akhir setiap notebook dan di
+seluruh data test: setiap awal bulan model meramal sampai akhir bulan itu. MAPE-nya SARIMA 4,77%,
+GRU 4,59%, dan hybrid 4,73%, dan selisihnya juga tidak signifikan. Rinciannya ada di bagian akhir setiap notebook dan di
 notebook `perbandingan`.
 
 ## Analisis risiko kesalahan ramalan
