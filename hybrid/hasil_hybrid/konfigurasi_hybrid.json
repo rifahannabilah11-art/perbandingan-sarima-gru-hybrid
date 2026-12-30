@@ -1,14 +1,14 @@
 {
   "sarima": {
     "order": [
-      2,
+      5,
       0,
-      2
+      1
     ],
     "seasonal_order": [
+      2,
       1,
-      1,
-      1,
+      2,
       7
     ],
     "K_fourier": 19,
@@ -19,13 +19,13 @@
   "gru": {
     "cfg": {
       "L": 28,
-      "unit": 32,
+      "unit": 128,
       "lapis": 1,
-      "dropout": 0.0,
-      "lr": 0.001,
+      "dropout": 0.2,
+      "lr": 0.0005,
       "batch": 32
     },
-    "n_epoch": 75,
+    "n_epoch": 64,
     "seeds": [
       0,
       1,
@@ -39,14 +39,14 @@
   },
   "scaler_residual_train": {
     "log": false,
-    "mu": -56.48418900000137,
-    "sd": 1084.100095160492
+    "mu": -42.23536777657161,
+    "sd": 1080.1807265739844
   },
   "train_akhir": "2025-03-13",
   "scaler_residual_full": {
     "log": false,
-    "mu": -57.37380783388857,
-    "sd": 1097.3173764636238
+    "mu": -41.04774502151802,
+    "sd": 1094.3899229579047
   },
   "catatan": "model/gru_residual_train_seed*.pt = evaluasi test; model/gru_residual_full_seed*.pt = forecast Okt 2026 (data s.d. 2026-09-30)"
 }

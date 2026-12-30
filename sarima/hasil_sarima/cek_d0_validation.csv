@@ -1,0 +1,3 @@
+model,valid,RMSE validation (MW)
+D = 1 (model terpilih),True,1153.6585635056874
+D = 0 + konstanta + penanda hari,False,1190.275821360854

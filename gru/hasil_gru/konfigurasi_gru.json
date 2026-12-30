@@ -1,13 +1,14 @@
 {
   "cfg": {
-    "L": 28,
-    "unit": 64,
+    "L": 14,
+    "unit": 16,
     "lapis": 2,
     "dropout": 0.0,
     "lr": 0.0005,
-    "batch": 32
+    "batch": 32,
+    "K_tahun": 3
   },
-  "n_epoch": 44,
+  "n_epoch": 55,
   "seeds": [
     0,
     1,

@@ -36,11 +36,15 @@ model sama persis, sehingga hasilnya dapat dibandingkan secara adil.
 |---|---|
 | `data/` | Data harian yang sudah bersih |
 | `pembersihan/` | Cara data mentah per setengah jam dari NESO dibersihkan dan dirata-ratakan menjadi data harian |
-| `sarima/` | SARIMA(2,0,2)(1,1,1)<sub>7</sub> + Fourier tahunan K = 19 + penanda hari libur dan periode Natal pada log ND. Orde dipilih lewat *grid search* 36 kombinasi dan K lewat pencarian K = 1 sampai 25, bergantian sampai keduanya tidak berubah, dengan AICc terkecil (`grid_search_orde.csv`, `pencarian_K.csv`, `grid_search_orde_K19.csv`, `pencarian_K_orde_2211.csv`) |
-| `gru/` | GRU tunggal dengan input ND 28 hari sebelumnya, suku Fourier pekanan dan tahunan, serta penanda hari libur dan periode Natal |
-| `hybrid/` | Hybrid SARIMA-GRU: SARIMA di atas ditambah GRU pada residualnya. Memuat juga analisis risiko model hybrid (hasilnya di `hasil_risiko/`) |
-| `perbandingan/` | Perbandingan akurasi ketiga model, uji Diebold-Mariano, serta risiko ketiga model (`risiko_tiga_model.csv` dan `backtest_var_tiga_model.csv`) |
-| `tambahan/` | Percobaan pendukung pada pembahasan naskah: ketiga model tanpa informasi kalender (baris *Tanpa* pada Tabel 20) |
+| `sarima/` | SARIMA(5,0,1)(2,1,2)<sub>7</sub> + Fourier tahunan K = 19 + penanda hari libur dan periode Natal pada log ND. Orde dan K dipilih bersama dengan AICc terkecil pada data train: 144 orde (p, q ≤ 3; P, Q ≤ 2) × K = 1 sampai 25, lalu p, q diperluas sampai 5 karena pemenang awal berada di p = 3, sehingga totalnya 3.900 model (`pencarian_menyeluruh.csv`). Orde terpilih berada di batas ruang pencarian (p = 5, P = 2, Q = 2) |
+| `gru/` | GRU tunggal (2 lapis × 16 unit, 55 *epoch*, *ensemble* 5 *seed*) dengan input ND 14 hari sebelumnya, suku Fourier pekanan dan tahunan, serta penanda hari libur dan periode Natal. *Hyperparameter* dipilih lewat *random search* 60 kombinasi, masing-masing dinilai dengan rata-rata RMSE *validation* dari 5 *seed* |
+| `hybrid/` | Hybrid SARIMA-GRU: SARIMA di atas ditambah GRU pada residualnya (masukan residual 28 hari sebelumnya, 1 lapis × 128 unit, 64 *epoch*). Susunan masukan dan *hyperparameter* dipilih dengan cara yang sama seperti GRU tunggal. Memuat juga analisis risiko model hybrid (hasilnya di `hasil_risiko/`) |
+| `perbandingan/` | Perbandingan akurasi ketiga model, patokan sederhana (`patokan_sederhana.csv`), uji Diebold-Mariano, selang 95% selisih MAE, serta risiko ketiga model (`risiko_tiga_model.csv` dan `backtest_var_tiga_model.csv`) |
+| `tambahan/` | Uji ablasi yang tidak dimuat di naskah: ketiga model dengan orde dan konfigurasi yang sama, tetapi tanpa suku Fourier, penanda hari libur, dan penanda periode Natal |
+
+Pencarian orde SARIMA memakan waktu sekitar 25 jam. Notebook `sarima` tidak mengulanginya selama
+`JALANKAN_PENCARIAN = False` (bawaan): hasilnya dibaca dari `pencarian_menyeluruh.csv`, dan parameter
+kandidat terbaik dibaca dari `hasil_sarima/cache/kandidat_cepat/`.
 
 Setiap folder model berisi satu notebook dan satu folder `hasil_*` untuk tabel serta grafik. Folder
 `cache/` dan `model/` menyimpan model yang sudah dilatih. Dengan begitu, notebook GRU dan hybrid dapat
@@ -99,20 +103,24 @@ notebook pembersihan tidak perlu dijalankan ulang.
 
 | Model | Train | Test (1 langkah) | Oktober 2026 (31 hari) |
 |---|---|---|---|
-| SARIMA | 3,13 | 3,66 | 4,81 |
-| GRU | 2,95 | 3,56 | 5,75 |
-| Hybrid SARIMA-GRU | 2,98 | 3,64 | 4,92 |
+| SARIMA | 3,12 | 3,66 | 4,89 |
+| GRU | 2,97 | 3,60 | 4,62 |
+| Hybrid SARIMA-GRU | 2,95 | 3,71 | 4,97 |
 
 *Test (1 langkah)* berarti setiap hari diramal memakai data aktual sampai hari sebelumnya.
 *Oktober 2026* berarti ramalan 31 hari sekaligus, dibuat dari data sampai 30 September 2026.
 
-Pada data test, tidak ada pasangan model yang akurasinya berbeda signifikan (uji Diebold-Mariano dengan
-varians Newey-West lag 7, taraf 5%). Penggabungan SARIMA dan GRU dengan demikian tidak terbukti lebih
-akurat daripada model tunggalnya.
+Pada data test, hybrid kurang akurat daripada GRU tunggal (uji Diebold-Mariano dengan varians
+Newey-West lag 7, taraf 5%: nilai-p 0,023 untuk loss kuadrat dan 0,047 untuk loss absolut). Pasangan
+lain tidak berbeda signifikan. Penggabungan SARIMA dan GRU dengan demikian tidak terbukti lebih akurat
+daripada model tunggalnya.
+
+Ketiga model lebih akurat daripada tiga patokan sederhana pada data test (nilai-p < 0,001). MAPE
+patokan: ND hari sebelumnya 6,21%, ND 7 hari sebelumnya 6,51%, dan ND 364 hari sebelumnya 5,92%.
 
 Sebagai evaluasi tambahan (tidak dipakai di naskah), ramalan 31 hari juga diuji secara bergulir di
-seluruh data test: setiap awal bulan model meramal sampai akhir bulan itu. MAPE-nya SARIMA 4,77%,
-GRU 4,59%, dan hybrid 4,73%, dan selisihnya juga tidak signifikan. Rinciannya ada di bagian akhir setiap notebook dan di
+seluruh data test: setiap awal bulan model meramal sampai akhir bulan itu. MAPE-nya SARIMA 4,74%,
+GRU 5,11%, dan hybrid 4,75%, dan selisihnya tidak signifikan. Rinciannya ada di bagian akhir setiap notebook dan di
 notebook `perbandingan`.
 
 ## Analisis risiko kesalahan ramalan
@@ -129,3 +137,5 @@ berarti *overforecast* (ramalan terlalu tinggi, sehingga pasokan berlebih).
   w kerugian terbesar.
 - Batas VaR harian dihitung dari galat yang sudah diketahui sampai hari sebelumnya. Batas ini kemudian
   diuji dengan uji Kupiec (1995) dan uji Christoffersen (1998).
+  Hasilnya, ke-12 batas VaR (3 model × 95%/99% × *underforecast*/*overforecast*) tidak ditolak oleh
+  kedua uji pada taraf 5%.

@@ -1,0 +1,19 @@
+Model A,Model B,Kerugian,n,DM*,p (dua sisi),p (A lebih akurat),Kesimpulan (α = 5%)
+SARIMA,Hari sebelumnya,kuadrat,566,-16.341205664641326,1.925705804115674e-49,9.62852902057837e-50,beda signifikan: SARIMA lebih akurat
+SARIMA,Hari sebelumnya,absolut,566,-19.134316400758085,2.7324791706538713e-63,1.3662395853269356e-63,beda signifikan: SARIMA lebih akurat
+SARIMA,7 hari sebelumnya,kuadrat,566,-5.956494752787141,4.5333653616794435e-09,2.2666826808397217e-09,beda signifikan: SARIMA lebih akurat
+SARIMA,7 hari sebelumnya,absolut,566,-8.679406800409003,4.2566282712495004e-17,2.1283141356247502e-17,beda signifikan: SARIMA lebih akurat
+SARIMA,364 hari sebelumnya,kuadrat,566,-7.591817867369412,1.3117821196551122e-13,6.558910598275561e-14,beda signifikan: SARIMA lebih akurat
+SARIMA,364 hari sebelumnya,absolut,566,-9.330855543136158,2.369445968499759e-19,1.1847229842498794e-19,beda signifikan: SARIMA lebih akurat
+GRU,Hari sebelumnya,kuadrat,566,-15.905593911942352,2.4073735587269117e-47,1.2036867793634558e-47,beda signifikan: GRU lebih akurat
+GRU,Hari sebelumnya,absolut,566,-18.927895613608236,3.0132861201333793e-62,1.5066430600666897e-62,beda signifikan: GRU lebih akurat
+GRU,7 hari sebelumnya,kuadrat,566,-5.94201930783987,4.926726280822868e-09,2.463363140411434e-09,beda signifikan: GRU lebih akurat
+GRU,7 hari sebelumnya,absolut,566,-8.611287611452285,7.209130143268794e-17,3.604565071634397e-17,beda signifikan: GRU lebih akurat
+GRU,364 hari sebelumnya,kuadrat,566,-7.4511851440761845,3.487775588167845e-13,1.7438877940839226e-13,beda signifikan: GRU lebih akurat
+GRU,364 hari sebelumnya,absolut,566,-9.249710910172,4.59054528816489e-19,2.295272644082445e-19,beda signifikan: GRU lebih akurat
+Hybrid SARIMA-GRU,Hari sebelumnya,kuadrat,566,-15.402895901220226,5.953625897566796e-45,2.976812948783398e-45,beda signifikan: Hybrid SARIMA-GRU lebih akurat
+Hybrid SARIMA-GRU,Hari sebelumnya,absolut,566,-17.775313140985517,1.7796887332597594e-56,8.898443666298797e-57,beda signifikan: Hybrid SARIMA-GRU lebih akurat
+Hybrid SARIMA-GRU,7 hari sebelumnya,kuadrat,566,-5.920559840409649,5.57181767637956e-09,2.78590883818978e-09,beda signifikan: Hybrid SARIMA-GRU lebih akurat
+Hybrid SARIMA-GRU,7 hari sebelumnya,absolut,566,-8.720298318639287,3.097902147043203e-17,1.5489510735216014e-17,beda signifikan: Hybrid SARIMA-GRU lebih akurat
+Hybrid SARIMA-GRU,364 hari sebelumnya,kuadrat,566,-7.236389470717168,1.5103302503722509e-12,7.551651251861254e-13,beda signifikan: Hybrid SARIMA-GRU lebih akurat
+Hybrid SARIMA-GRU,364 hari sebelumnya,absolut,566,-8.94451459917308,5.320330493659783e-18,2.6601652468298915e-18,beda signifikan: Hybrid SARIMA-GRU lebih akurat
