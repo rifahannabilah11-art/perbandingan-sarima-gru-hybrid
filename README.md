@@ -42,6 +42,8 @@ model sama persis, sehingga hasilnya dapat dibandingkan secara adil.
 | `perbandingan/` | Perbandingan akurasi ketiga model, patokan sederhana (`patokan_sederhana.csv`), uji Diebold-Mariano, selang 95% selisih MAE, serta risiko ketiga model (`risiko_tiga_model.csv` dan `backtest_var_tiga_model.csv`) |
 | `tambahan/` | Uji ablasi yang tidak dimuat di naskah: ketiga model dengan orde dan konfigurasi yang sama, tetapi tanpa suku Fourier, penanda hari libur, dan penanda periode Natal |
 
+Setiap folder juga memuat README singkat tentang isinya.
+
 Pencarian orde SARIMA memakan waktu sekitar 25 jam. Notebook `sarima` tidak mengulanginya selama
 `JALANKAN_PENCARIAN = False` (bawaan): hasilnya dibaca dari `pencarian_menyeluruh.csv`, dan parameter
 kandidat terbaik dibaca dari `hasil_sarima/cache/kandidat_cepat/`.
